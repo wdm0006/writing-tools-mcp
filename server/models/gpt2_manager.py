@@ -48,9 +48,9 @@ class GPT2Manager:
             logger.info("Loading GPT-2 model for perplexity analysis...")
             model_name = self.config.get("model_name", "gpt2")
 
-            self._tokenizer = AutoTokenizer.from_pretrained(model_name)
+            self._tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=False)
             # Typed as Any: transformers' stubs for eval()/to() confuse mypy.
-            model: Any = AutoModelForCausalLM.from_pretrained(model_name)
+            model: Any = AutoModelForCausalLM.from_pretrained(model_name, trust_remote_code=False)
 
             # Configure model
             model.eval()
