@@ -77,6 +77,14 @@ class TestGPT2Manager:
         assert tokenizer == mock_tokenizer_instance
         assert returned_config == config
 
+    @patch("server.models.gpt2_manager.AutoTokenizer.from_pretrained")
+    @patch("server.models.gpt2_manager.AutoModelForCausalLM.from_pretrained")
+    def test_configured_model_cannot_run_repository_code(self, mock_model, mock_tokenizer):
+        GPT2Manager({"model_name": "someone/custom-code-model"}).get_model_and_tokenizer()
+
+        for loader in (mock_model, mock_tokenizer):
+            loader.assert_called_once_with("someone/custom-code-model", trust_remote_code=False)
+
 
 DISTINCTIVE_PERPLEXITY_CONFIG = {
     "model_name": "distilgpt2",
